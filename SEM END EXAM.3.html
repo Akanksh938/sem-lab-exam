@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Attendance Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #007bff;
+      color: white;
+    }
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      border: none;
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .absent {
+      background: #dc3545;
+      color: white;
+    }
+    .present {
+      background: #28a745;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Attendance Tracker</h1>
+
+  <table id="attendanceTable">
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>101</td>
+        <td>Mohan</td>
+        <td>
+          <button onclick="markAttendance(this, 'Present')">Present</button>
+          <button onclick="markAttendance(this, 'Absent')">Absent</button>
+        </td>
+      </tr>
+      <tr>
+        <td>102</td>
+        <td>Anita</td>
+        <td>
+          <button onclick="markAttendance(this, 'Present')">Present</button>
+          <button onclick="markAttendance(this, 'Absent')">Absent</button>
+        </td>
+      </tr>
+      <tr>
+        <td>103</td>
+        <td>Rahul</td>
+        <td>
+          <button onclick="markAttendance(this, 'Present')">Present</button>
+          <button onclick="markAttendance(this, 'Absent')">Absent</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function markAttendance(button, status) {
+      const cell = button.parentElement;
+      cell.innerHTML = `<span class="${status.toLowerCase()}">${status}</span>`;
+    }
+  </script>
+</body>
+</html>
